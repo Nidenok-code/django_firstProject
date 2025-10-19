@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+<!--  -->
+{% block title %}Maxsulotlar{% endblock %}
+<!--  -->
+{% block content %}
+<div class="head">
+  <h2>Mahsulotlar ro‘yxati</h2>
+  <a class="add" href="{% url 'product_add' %}">Mahsulot qushish</a>
+</div>
+
+{% if products %}
+
+<table>
+  <tr>
+    <th>Nomi</th>
+    <th>Narxi</th>
+    <th colspan="2">Miqdori</th>
+  </tr>
+  {% for product in products %}
+  <tr>
+    <td>{{ product.name }}</td>
+    <td>{{ product.price }} so'm</td>
+    <td>{{ product.quantity }} ta</td>
+    <td style="width: 1%">
+      <div style="display: flex; gap: 5px">
+        <a href="{% url 'product_delete' product.id %}"
+          ><svg
+            style="display: block"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M4 6.17647H20M9 3H15M10 16.7647V10.4118M14 16.7647V10.4118M15.5 21H8.5C7.39543 21 6.5 20.0519 6.5 18.8824L6.0434 7.27937C6.01973 6.67783 6.47392 6.17647 7.04253 6.17647H16.9575C17.5261 6.17647 17.9803 6.67783 17.9566 7.27937L17.5 18.8824C17.5 20.0519 16.6046 21 15.5 21Z"
+              stroke="black"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </a>
+        <a href="{% url 'product_edit' product.id %}"
+          ><svg
+            style="display: block"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M10.0984 2.80369H4.4119C2.52756 2.80369 1 4.3312 1 6.21548V17.5882C1 19.4725 2.52756 21 4.4119 21H15.7849C17.6692 21 19.1968 19.4725 19.1968 17.5882L19.1968 11.9018M6.68649 15.3136L10.8244 14.4799C11.044 14.4356 11.2457 14.3274 11.4041 14.1689L20.6671 4.90116C21.1112 4.45682 21.1109 3.73657 20.6664 3.2926L18.7042 1.33264C18.2599 0.888856 17.54 0.889158 17.0961 1.33332L7.8321 10.6021C7.674 10.7602 7.56605 10.9615 7.52175 11.1807L6.68649 15.3136Z"
+              stroke="black"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </a>
+      </div>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>Hozircha mahsulotlar mavjud emas.</p>
+{% endif %}
+<!--  -->
+{% endblock %}

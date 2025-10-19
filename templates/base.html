@@ -1,0 +1,31 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}Yuk tashish blog{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+  </head>
+  <body>
+    <header>
+      <h1>Yuk tashish blog</h1>
+      <nav>
+        <ul>
+          <li><a href="{% url 'index' %}">Bosh Sahifa</a></li>
+          <li><a href="{% url 'about' %}">Haqimizda</a></li>
+          <li><a href="{% url 'contact' %}">Aloqa</a></li>
+          <li><a href="{% url 'product_list' %}">Mahsulotlar</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main>
+      {% block content %}
+      <!-- Sahifa mazmuni bu yerga joylashtiriladi -->
+      {% endblock %}
+    </main>
+    <footer>
+      <p><a href="/admin">©</a> 2025 Mening Veb-saytim. Barcha huquqlar himoyalangan.</p>
+    </footer>
+  </body>
+</html>
